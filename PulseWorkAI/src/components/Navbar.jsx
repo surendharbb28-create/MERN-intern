@@ -64,6 +64,17 @@ export function Navbar() {
           >
             Features
           </a>
+          <Link
+            to="/tasks/new"
+            className={cn(
+              'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+              location.pathname === '/tasks/new'
+                ? 'bg-slate-800/80 text-white'
+                : 'text-slate-300 hover:bg-slate-800/50 hover:text-white',
+            )}
+          >
+            Create Task
+          </Link>
         </nav>
 
         {/* Desktop auth actions */}
@@ -118,6 +129,18 @@ export function Navbar() {
             >
               Features
             </a>
+            <Link
+              to="/tasks/new"
+              onClick={() => setMobileOpen(false)}
+              className={cn(
+                'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                location.pathname === '/tasks/new'
+                  ? 'bg-slate-800/80 text-white'
+                  : 'text-slate-300 hover:bg-slate-800/60 hover:text-white',
+              )}
+            >
+              Create Task
+            </Link>
             <div className="grid grid-cols-2 gap-2.5 pt-2">
               <Button asChild variant="outline" className="w-full">
                 <Link to="/login" onClick={() => setMobileOpen(false)}>
