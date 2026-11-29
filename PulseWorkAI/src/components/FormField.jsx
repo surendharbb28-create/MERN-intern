@@ -36,7 +36,7 @@ export function FormField({
         {Icon && (
           <Icon
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#755f4e]"
           />
         )}
         <Input
@@ -62,7 +62,7 @@ export function FormField({
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? `Hide ${label}` : `Show ${label}`}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#755f4e] transition-colors hover:text-[#493629] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" />
@@ -77,7 +77,7 @@ export function FormField({
         <p
           id={`${id}-error`}
           role="alert"
-          className="flex items-center gap-1.5 text-xs text-rose-400"
+          className="flex items-center gap-1.5 text-xs text-[#a12f37]"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
           <span>{error}</span>

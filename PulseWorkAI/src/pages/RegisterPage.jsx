@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ArrowRight, CheckCircle2, Lock, Mail, User } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowRight, Lock, Mail, User } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '@/components/AuthLayout'
 import { FormField } from '@/components/FormField'
 import { Button } from '@/components/ui/button'
@@ -18,6 +18,7 @@ import { validateRegisterForm } from '@/utils/validation'
  * Registration page matching Login styling with password confirmation validation.
  */
 export function RegisterPage() {
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -26,14 +27,10 @@ export function RegisterPage() {
   })
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
-  const [statusMessage, setStatusMessage] = useState('')
-
   const handleChange = (e) => {
     const { name, value } = e.target
     const nextData = { ...formData, [name]: value }
     setFormData(nextData)
-    setStatusMessage('')
-
     if (touched[name] || (name === 'password' && touched.confirmPassword)) {
       const nextErrors = validateRegisterForm(nextData)
       setErrors((prev) => ({
@@ -65,25 +62,25 @@ export function RegisterPage() {
     const validationErrors = validateRegisterForm(formData)
     setErrors(validationErrors)
 
-    if (Object.keys(validationErrors).length > 0) {
-      setStatusMessage('')
-      return
-    }
+    if (Object.keys(validationErrors).length > 0) return
 
-    setStatusMessage(
-      `Account ready for ${formData.fullName.trim()} (${formData.email.trim()})! You can now sign in.`,
-    )
+    navigate('/dashboard')
   }
 
   return (
-    <AuthLayout>
-      <Card className="border-slate-800/90 shadow-indigo-950/40">
+    <AuthLayout
+      imageSrc="/images/team-planning.jpg"
+      imageAlt="Colleagues collaborating around a shared plan"
+      imageTitle="Great work starts together."
+      imageDescription="Create your workspace and turn the next big idea into a team effort."
+    >
+      <Card className="border-[#e7d9ca] shadow-[#5b3920]/10">
         <CardHeader className="space-y-2 text-center">
           <CardTitle className="text-2xl font-bold">
             Create your account
           </CardTitle>
           <CardDescription>
-            Start automating workflows with PulseWorks-AI
+            Frontend-only preview; no real account is created.
           </CardDescription>
         </CardHeader>
 
@@ -145,24 +142,6 @@ export function RegisterPage() {
               error={errors.confirmPassword}
             />
 
-            {statusMessage && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300"
-              >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  {statusMessage}{' '}
-                  <Link
-                    to="/login"
-                    className="font-semibold text-emerald-200 underline underline-offset-2 hover:text-white"
-                  >
-                    Go to Login
-                  </Link>
-                </span>
-              </div>
-            )}
-
             <Button type="submit" size="lg" className="mt-2 w-full">
               Create Account
               <ArrowRight className="h-4 w-4" />
@@ -170,14 +149,21 @@ export function RegisterPage() {
           </form>
         </CardContent>
 
-        <CardFooter className="justify-center border-t border-slate-800/80 pt-5">
-          <p className="text-sm text-slate-400">
+        <CardFooter className="justify-center border-t border-[#e7d9ca] pt-5">
+          <p className="text-sm text-[#755f4e]">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-medium text-indigo-400 transition-colors hover:text-indigo-300 hover:underline"
+              className="font-medium text-[#754a2a] transition-colors hover:text-[#4a2d1d] hover:underline"
             >
               Login
+            </Link>
+            <span className="mx-2 text-[#b8a797]">·</span>
+            <Link
+              to="/"
+              className="font-medium text-[#754a2a] transition-colors hover:text-[#4a2d1d] hover:underline"
+            >
+              Return home
             </Link>
           </p>
         </CardFooter>

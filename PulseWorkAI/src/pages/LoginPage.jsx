@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ArrowRight, CheckCircle2, Lock, Mail } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowRight, Lock, Mail } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '@/components/AuthLayout'
 import { FormField } from '@/components/FormField'
 import { Button } from '@/components/ui/button'
@@ -18,17 +18,16 @@ import { validateLoginForm } from '@/utils/validation'
  * Login page with frontend validation and shadcn/ui form components.
  */
 export function LoginPage() {
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
-  const [statusMessage, setStatusMessage] = useState('')
   const [forgotMessage, setForgotMessage] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
     const nextData = { ...formData, [name]: value }
     setFormData(nextData)
-    setStatusMessage('')
     setForgotMessage('')
 
     if (touched[name]) {
@@ -45,7 +44,6 @@ export function LoginPage() {
   }
 
   const handleForgotPassword = () => {
-    setStatusMessage('')
     const trimmedEmail = formData.email.trim()
     if (trimmedEmail && !validateLoginForm({ ...formData, password: 'valid1' }).email) {
       setForgotMessage(
@@ -67,22 +65,24 @@ export function LoginPage() {
     setErrors(validationErrors)
 
     if (Object.keys(validationErrors).length > 0) {
-      setStatusMessage('')
       return
     }
 
-    setStatusMessage(
-      `Welcome back! Signed in as ${formData.email.trim()} (frontend validation passed).`,
-    )
+    navigate('/dashboard')
   }
 
   return (
-    <AuthLayout>
-      <Card className="border-slate-800/90 shadow-indigo-950/40">
+    <AuthLayout
+      imageSrc="/images/login-workspace.jpg"
+      imageAlt="A bright, welcoming team workspace"
+      imageTitle="Make room for focused work."
+      imageDescription="Bring your priorities together and keep your team moving with clarity."
+    >
+      <Card className="border-[#e7d9ca] shadow-[#5b3920]/10">
         <CardHeader className="space-y-2 text-center">
           <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
           <CardDescription>
-            Sign in to your PulseWorks-AI workspace
+            Frontend-only preview; no real authentication is performed.
           </CardDescription>
         </CardHeader>
 
@@ -118,7 +118,7 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={handleForgotPassword}
-                  className="text-xs font-medium text-indigo-400 transition-colors hover:text-indigo-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+                  className="text-xs font-medium text-[#754a2a] transition-colors hover:text-[#4a2d1d] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
                 >
                   Forgot Password?
                 </button>
@@ -128,19 +128,9 @@ export function LoginPage() {
             {forgotMessage && (
               <div
                 role="status"
-                className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-2.5 text-xs text-indigo-200"
+                className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-[#754a2a]"
               >
                 {forgotMessage}
-              </div>
-            )}
-
-            {statusMessage && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300"
-              >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{statusMessage}</span>
               </div>
             )}
 
@@ -151,14 +141,21 @@ export function LoginPage() {
           </form>
         </CardContent>
 
-        <CardFooter className="justify-center border-t border-slate-800/80 pt-5">
-          <p className="text-sm text-slate-400">
+        <CardFooter className="justify-center border-t border-[#e7d9ca] pt-5">
+          <p className="text-sm text-[#755f4e]">
             Don&apos;t have an account?{' '}
             <Link
               to="/register"
-              className="font-medium text-indigo-400 transition-colors hover:text-indigo-300 hover:underline"
+              className="font-medium text-[#754a2a] transition-colors hover:text-[#4a2d1d] hover:underline"
             >
               Register
+            </Link>
+            <span className="mx-2 text-[#b8a797]">·</span>
+            <Link
+              to="/"
+              className="font-medium text-[#754a2a] transition-colors hover:text-[#4a2d1d] hover:underline"
+            >
+              Return home
             </Link>
           </p>
         </CardFooter>

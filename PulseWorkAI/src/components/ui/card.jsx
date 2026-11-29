@@ -1,14 +1,14 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Reusable shadcn/ui Card container styled for dark navy SaaS surfaces.
+ * Reusable shadcn/ui Card container styled for light neutral surfaces.
  */
 function Card({ className, ...props }) {
   return (
     <div
       data-slot="card"
       className={cn(
-        'rounded-2xl border border-slate-800/90 bg-slate-900/70 text-slate-100 shadow-2xl shadow-black/40 backdrop-blur-xl',
+        'rounded-2xl border border-[#e7d9ca] bg-white text-[#3b2a1e] shadow-2xl shadow-[#5b3920]/10 backdrop-blur-xl',
         className,
       )}
       {...props}
@@ -31,7 +31,7 @@ function CardTitle({ className, ...props }) {
     <h3
       data-slot="card-title"
       className={cn(
-        'text-xl font-semibold tracking-tight text-white',
+        'text-xl font-semibold tracking-tight text-[#38281f]',
         className,
       )}
       {...props}
@@ -43,7 +43,7 @@ function CardDescription({ className, ...props }) {
   return (
     <p
       data-slot="card-description"
-      className={cn('text-sm text-slate-400', className)}
+      className={cn('text-sm text-[#755f4e]', className)}
       {...props}
     />
   )
